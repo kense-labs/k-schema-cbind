@@ -1,6 +1,6 @@
 # k-schema-cbind
 
-K0393 · 头文件绑定生成 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0393 · 头文件绑定生成 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 C ABI 头文件绑定确定性生成器 (typedef struct ...)，映射固定宽 C 类型 (int64_t/uint8_t/bool) 并拒绝 C 保留关键字冲突。
 
@@ -11,7 +11,7 @@ C ABI 头文件绑定确定性生成器 (typedef struct ...)，映射固定宽 C
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import schema_cbind;`：
 
 ```sh
-k add kense-labs/k-schema-cbind --version "^0.1.0"
+k add kense-labs/k-schema-cbind --version "^0.1.1"
 k lock
 k audit
 ```

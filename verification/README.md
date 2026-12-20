@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `a390a24cb0e957f5359a70df49bcb3086c8fa6e4`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `b0b31c391b9bf8497d13de06904d44ad495ccb1a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为C ABI 头文件绑定确定性生成器 (typedef struct ...)，映射固定宽 C 类型 (int64_t/uint8_t/bool) 并拒绝 C 保留关键字冲突。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 3 个，为假的有 21 个。
 - 输入边界为覆盖合法结构体/字段名、C 保留关键字冲突 (int/struct/return) 与未知类型共 32 组样本。
-- 契约文件 SHA-256 为 `34e3006716fc16cc36d448670a541122b10b4d682cec210821d32ee40350ca65`。
+- 契约文件 SHA-256 为 `1fab99526bd4698e767eef0c50125de4131169259916bab7be4981a0babdb65e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if core::is_c_keyword(struct_name) {` 改为 `if core::is_c_keyword(struct_name) && false {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if schema_cbind_core::is_c_keyword(struct_name) {` 改为 `if schema_cbind_core::is_c_keyword(struct_name) && false {` 后，第 8 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
