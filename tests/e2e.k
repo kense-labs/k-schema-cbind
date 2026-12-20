@@ -12,5 +12,28 @@ fn main() {
 
     let rc_kw = schema_cbind::bind_header("struct", flds, out);
     assert(rc_kw == 1 && schema_cbind::cbind_diagnostic(rc_kw) == "c_keyword_collision");
+
+    assert(schema_cbind::bind_header("", flds, out) == 3);
+    let f_bool: schema_cbind::CField[1] = [schema_cbind::CField { name: "ok", k_type: "bool" }];
+    assert(schema_cbind::bind_header("k_flag_t", f_bool, out) == 0);
+    let f_empty: schema_cbind::CField[1] = [schema_cbind::CField { name: "", k_type: "u8" }];
+    assert(schema_cbind::bind_header("k_a_t", f_empty, out) == 3);
+    let f_kw: schema_cbind::CField[1] = [schema_cbind::CField { name: "int", k_type: "i64" }];
+    assert(schema_cbind::bind_header("k_a_t", f_kw, out) == 1);
+    let f_badt: schema_cbind::CField[1] = [schema_cbind::CField { name: "x", k_type: "f32" }];
+    assert(schema_cbind::bind_header("k_a_t", f_badt, out) == 2);
+    let f_big: schema_cbind::CField[8] = [
+        schema_cbind::CField { name: "long_abi_field_name_001", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_002", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_003", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_004", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_005", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_006", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_007", k_type: "u64" },
+        schema_cbind::CField { name: "long_abi_field_name_008", k_type: "u64" },
+    ];
+    assert(schema_cbind::bind_header("k_big_t", f_big, out) == 3);
+    assert(schema_cbind::cbind_diagnostic(2) == "unsupported_abi_type");
+    assert(schema_cbind::cbind_diagnostic(3) == "empty_name_or_overflow");
     print("E2E OK");
 }
