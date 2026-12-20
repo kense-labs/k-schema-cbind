@@ -1,7 +1,7 @@
 namespace schema_cbind;
 
 import std;
-import .internal.core;
+import .internal.schema_cbind_core;
 
 struct CField {
     name:   u8[..23] = "",
@@ -25,7 +25,7 @@ fn bind_header(struct_name: const u8[:], fields: const CField[:], out: CHeaderOu
     if struct_name.len == 0 {
         return 3;
     }
-    if core::is_c_keyword(struct_name) {
+    if schema_cbind_core::is_c_keyword(struct_name) {
         return 1;
     }
     var buf = str("typedef struct {\n");
@@ -34,10 +34,10 @@ fn bind_header(struct_name: const u8[:], fields: const CField[:], out: CHeaderOu
         if f.name.len == 0 {
             return 3;
         }
-        if core::is_c_keyword(f.name[..]) {
+        if schema_cbind_core::is_c_keyword(f.name[..]) {
             return 1;
         }
-        let ct = core::map_c_type(f.k_type[..]);
+        let ct = schema_cbind_core::map_c_type(f.k_type[..]);
         if ct.len == 0 {
             return 2;
         }

@@ -1,4 +1,4 @@
-namespace core;
+namespace schema_cbind_core;
 
 import std;
 
