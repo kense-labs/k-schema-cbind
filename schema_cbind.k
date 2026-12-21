@@ -13,14 +13,14 @@ struct CHeaderOut {
     fields_emitted: i64       = 0,
 }
 
-fn cbind_diagnostic(rc: i64) -> const u8[:] {
+inline fn cbind_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "c_keyword_collision"; }
     if rc == 2 { return "unsupported_abi_type"; }
     return "empty_name_or_overflow";
 }
 
-fn bind_header(struct_name: const u8[:], fields: const CField[:], out: CHeaderOut&) -> i64 {
+inline fn bind_header(struct_name: const u8[:], fields: const CField[:], out: CHeaderOut&) -> i64 {
     out = CHeaderOut { .. };
     if struct_name.len == 0 {
         return 3;
