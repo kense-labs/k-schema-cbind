@@ -2,6 +2,12 @@
 
 All notable changes to `k-schema-cbind` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-22
+
+### Added
+- Added `bind_typedef`, `bind_forward_decl`, `is_c_keyword`, and `map_c_type`.
+- Extended C ABI type mapping with `i32`, `u32`, `i16`, `u16`, `f64`, and `usize`.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

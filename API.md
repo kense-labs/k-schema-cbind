@@ -3,8 +3,12 @@
 建议导入名为 `schema_cbind`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-bind_header(input, options) -> Result
-cbind_diagnostic(error) -> Diagnostic
+bind_header(struct_name, fields, out) -> i64
+bind_typedef(alias_name, k_type, out) -> i64
+bind_forward_decl(struct_name, out) -> i64
+is_c_keyword(name) -> bool
+map_c_type(k_type) -> const u8[:]
+cbind_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |

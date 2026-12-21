@@ -35,5 +35,15 @@ fn main() {
     assert(schema_cbind::bind_header("k_big_t", f_big, out) == 3);
     assert(schema_cbind::cbind_diagnostic(2) == "unsupported_abi_type");
     assert(schema_cbind::cbind_diagnostic(3) == "empty_name_or_overflow");
+
+    assert(schema_cbind::is_c_keyword("const"));
+    assert(!schema_cbind::is_c_keyword("k_slice_t"));
+    assert(schema_cbind::map_c_type("i32") == "int32_t");
+    assert(schema_cbind::map_c_type("usize") == "size_t");
+    assert(schema_cbind::bind_typedef("k_id_t", "u64", out) == 0);
+    assert(out.header[..] == "typedef uint64_t k_id_t;\n");
+    assert(schema_cbind::bind_typedef("int", "u64", out) == 1);
+    assert(schema_cbind::bind_forward_decl("k_ctx_t", out) == 0);
+    assert(out.header[..] == "typedef struct k_ctx_t k_ctx_t;\n");
     print("E2E OK");
 }

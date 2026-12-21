@@ -20,6 +20,7 @@ fn main() {
                 let actual = rc == 0;
                 let post = if expected {
                     out.fields_emitted == 1 && starts_with(out.header[..], "typedef struct {")
+                        && !schema_cbind::is_c_keyword(sname) && schema_cbind::map_c_type(kt).len > 0
                 } else {
                     out.fields_emitted == 0 && rc != 0
                 };
@@ -28,4 +29,11 @@ fn main() {
             }
         }
     }
+    var td = schema_cbind::CHeaderOut { .. };
+    let rct = schema_cbind::bind_typedef("k_id_t", "u64", td);
+    law(idx, true, rct == 0, td.header[..] == "typedef uint64_t k_id_t;\n");
+    idx += 1;
+    var fd = schema_cbind::CHeaderOut { .. };
+    let rcf = schema_cbind::bind_forward_decl("k_ctx_t", fd);
+    law(idx, true, rcf == 0, fd.header[..] == "typedef struct k_ctx_t k_ctx_t;\n");
 }
