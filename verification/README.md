@@ -1,6 +1,6 @@
 # 有限域契约验证
 
-- 实现提交 `3ec1e793b56c819d7e388be23f32dc5c330064eb`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `080d55a3e35e356519417e1ec90e42c889383bf1`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为C ABI 头文件绑定确定性生成器 (typedef struct ...)，映射固定宽 C 类型 (int64_t/uint8_t/bool) 并拒绝 C 保留关键字冲突。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 3 个，为假的有 21 个。
 - 输入边界为覆盖合法结构体/字段名、C 保留关键字冲突 (int/struct/return) 与未知类型共 32 组样本。
