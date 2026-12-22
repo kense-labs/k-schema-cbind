@@ -2,7 +2,14 @@
   "scope": "C ABI 头文件绑定确定性生成器 (typedef struct ...)，映射固定宽 C 类型 (int64_t/uint8_t/bool) 并拒绝 C 保留关键字冲突。",
   "domain": "覆盖合法结构体/字段名、C 保留关键字冲突 (int/struct/return) 与未知类型共 32 组样本。",
   "mutant": [
-    "if schema_cbind_core::is_c_keyword(struct_name) {",
-    "if schema_cbind_core::is_c_keyword(struct_name) && false {"
-  ]
+    "    if struct_name.len == 0 {\n        return 3;\n    }\n    if schema_cbind_core::is_c_keyword(struct_name) {\n        return 1;\n    }\n    var buf: u8[..255] = \"\";\n    if !schema_cbind_core::append_checked(buf, \"typedef struct {\\n\") { return 3; }",
+    "    if struct_name.len == 0 {\n        return 3;\n    }\n    if schema_cbind_core::is_c_keyword(struct_name) && false {\n        return 1;\n    }\n    var buf: u8[..255] = \"\";\n    if !schema_cbind_core::append_checked(buf, \"typedef struct {\\n\") { return 3; }"
+  ],
+  "verifiedBounds": {
+    "full": 26,
+    "prefix": 25,
+    "previousFull": 24,
+    "previousSource": "080d55a3e35e356519417e1ec90e42c889383bf1",
+    "preservedRowsSha256": "7614d7bfd407a492e72d4e5e94d5da503d93a86e86eb75326b39f3d480ace7f1"
+  }
 }
